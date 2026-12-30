@@ -102,6 +102,7 @@ def main():
     p.add_argument('--xd-root', type=Path)
     p.add_argument('--cue-root', type=Path)
     p.add_argument('--ashen-root', type=Path)
+    p.add_argument('--datasets', nargs='+', choices=DATASETS, help='Optional source subset')
     p.add_argument('--check-media', action='store_true', help='Check frame count and fps with OpenCV')
     p.add_argument('--allow-size-change', action='store_true', help='Permit a uniquely named file with different byte size; requires --check-media')
     p.add_argument('--output', type=Path, required=True, help='Local JSONL containing resolved video paths')
@@ -111,6 +112,10 @@ def main():
     if a.output.resolve() == (a.metadata_dir / (a.view + '.jsonl')).resolve():
         p.error('Output must not overwrite the release metadata')
     records = load_records(a.metadata_dir, a.view)
+    if a.datasets:
+        records = [r for r in records if r['dataset'] in a.datasets]
+        if not records:
+            p.error('No records match the requested source subset')
     resolver = VideoResolver(dict(zip(DATASETS, (a.ucf_root, a.xd_root, a.cue_root, a.ashen_root))), a.allow_size_change)
     resolved, errors = [], []
     for row in records:

@@ -1,0 +1,9 @@
+-r requirements-media.txt
+torch>=2.1
+torchvision>=0.16
+Pillow>=9
+decord>=0.6
+ftfy
+regex
+tqdm
+git+https://github.com/openai/CLIP.git

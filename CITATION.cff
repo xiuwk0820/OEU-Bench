@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "Please cite OEU-Bench when using this benchmark or SCOPE."
+title: "OEU-Bench: Understanding Online Video Anomaly Detection Through Event Response"
+type: software
+authors:
+  - family-names: Xiu
+    given-names: Waikit
+    affiliation: The University of Hong Kong
+  - family-names: Lu
+    given-names: Qiang
+    affiliation: Sun Yat-sen University
+repository-code: "https://github.com/xiuwk0820/OEU-Bench"
+url: "https://huggingface.co/datasets/xiuwk/OEU-Bench"

@@ -1,0 +1,30 @@
+{
+  "seed": 42,
+  "training": {
+    "epochs": 12,
+    "videos_per_class": 4,
+    "instances_per_video": 32,
+    "lr": 1e-05
+  },
+  "prediction_coefficient": 0.2,
+  "branch_mil_coefficient": 0.5,
+  "predictor_lr": 0.0001,
+  "head_lr": 0.001,
+  "rank_coefficient": 0.2,
+  "rank_margin": 0.5,
+  "temporal_coefficient": 0.5,
+  "encoder_lr": 1e-05,
+  "window_seconds": 32,
+  "horizons_seconds": [
+    1,
+    3,
+    5
+  ],
+  "feature_dimension": 512,
+  "backbone": "OpenAI CLIP ViT-B/16",
+  "feature_hz": 1,
+  "clip_sha256": "5806e77cd80f8b59890b7e101eabd078d9fb84e6937f9e85e4ecb61988df416f",
+  "weight_decay": 0.0005,
+  "gradient_clip": 5.0,
+  "temporal_instances": 16
+}
