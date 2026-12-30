@@ -7,4 +7,4 @@ OEU-Bench provides a unified benchmark representation and evaluation protocol ov
 - **CueBench:** [dataset card](https://huggingface.co/datasets/CueBench/CueBench/blob/main/README.md). The card lists Apache-2.0 and states research/non-commercial conditions for processed video data; original video rights remain with their creators.
 - **ASHEN:** [dataset card](https://huggingface.co/datasets/dead4556/ASHEN-Dataset). The source repository lists CC-BY-NC-4.0. Preserve attribution and applicable non-commercial conditions.
 
-This initial repository contains documentation. Licenses for released code and benchmark files will be stated alongside those files; source-video rights are unchanged.
+The original tools and tests in this repository use the MIT license. Source media and source-derived annotations retain their original attribution and applicable terms. The code license does not relicense source data.
