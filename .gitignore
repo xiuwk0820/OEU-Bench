@@ -13,3 +13,6 @@ outputs/
 *.mkv
 *.pt
 *.pth
+
+/data/
+/features/

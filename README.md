@@ -3,7 +3,7 @@
 # OEU-Bench
 ### Understanding Online Video Anomaly Detection Through Event Response
 
-[**Benchmark**](https://huggingface.co/datasets/xiuwk/OEU-Bench) · [**SCOPE Weights**](https://huggingface.co/xiuwk/SCOPE) · [**Quick Start**](#quick-start) · [**Evaluation**](#evaluation) · [**Citation**](#citation)
+[**Benchmark**](https://huggingface.co/datasets/xiuwk/OEU-Bench-v1) · [**SCOPE Weights**](https://huggingface.co/xiuwk/SCOPE) · [**Quick Start**](#quick-start) · [**Evaluation**](#evaluation) · [**Citation**](#citation)
 
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](#quick-start)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.1%2B-EE4C2C?logo=pytorch&logoColor=white)](#run-scope)
@@ -55,12 +55,12 @@ Implementation: [`scope/model.py`](scope/model.py) · [`scope/encoder.py`](scope
 
 The full release combines **UCF-Crime, XD-Violence, CueBench, and ASHEN** into **6,693 training**, **752 development**, and **2,278 test** records. Its fully annotated UCF-Crime/XD-Violence core contains **1,087 test videos and 1,390 events**. CueBench and ASHEN retain their source-specific annotation coverage.
 
-**[Browse the metadata →](https://huggingface.co/datasets/xiuwk/OEU-Bench)** &nbsp; · &nbsp; **[Read the schema →](https://huggingface.co/datasets/xiuwk/OEU-Bench/blob/main/SCHEMA.md)**
+**[Browse the metadata →](https://huggingface.co/datasets/xiuwk/OEU-Bench-v1)** &nbsp; · &nbsp; **[Read the schema →](https://huggingface.co/datasets/xiuwk/OEU-Bench-v1/blob/main/SCHEMA.md)**
 
-The dataset repository provides directly readable JSONL files, source-to-benchmark mappings, annotation provenance, audit records, and SHA-256 checksums. The ZIP is an optional convenience download. Source videos are obtained through their original providers and matched locally.
+The public JSONL index fixes split membership, video identity and frame timing. The [local builder](tools/build_metadata.py) converts annotations from the original providers into seven verified views. You can evaluate existing scores without downloading video. To run a model, obtain the videos from their providers.
 
 <details>
-<summary><b>Dataset files and evaluation views</b></summary>
+<summary><b>Local evaluation views and checksums</b></summary>
 
 ```text
 train.jsonl                  6,693 training records
@@ -71,8 +71,6 @@ test.jsonl                   2,278 test records
 └── test_ashen.jsonl            48 fully covered abnormal records
 calibration_normal.jsonl       296 normal development records
 manifest.json                File hashes and record counts
-annotation_provenance.json   Source annotations and conversion evidence
-audit.json                   Exclusions and duplicate decisions
 ```
 
 The three source-specific test files are subsets of `test.jsonl`. Time intervals use seconds and the half-open convention `[start, end)`. Unknown annotation regions are excluded from frame metrics.
@@ -92,10 +90,13 @@ python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 
-hf download xiuwk/OEU-Bench --repo-type dataset --local-dir data/oeu
+hf download xiuwk/OEU-Bench-v1 --repo-type dataset --local-dir data/index
+python tools/build_metadata.py --download
 ```
 
-Match the core metadata to your downloaded source videos:
+Review the [source terms](SOURCE_NOTICES.md) before downloading. The builder fetches five small annotation files from the providers, checks their SHA-256 digests and writes the seven views to `data/oeu`. For offline use, put the five files in `data/upstream` under the [names in SOURCES](tools/build_metadata.py) and omit `--download`. The three index files and exclusion audit remain in `data/index`.
+
+If you already have scores, continue to [evaluation](#evaluation). For feature extraction, match the core metadata to your downloaded videos:
 
 ```bash
 python tools/prepare_data.py \
@@ -195,7 +196,7 @@ Use video IDs from the benchmark metadata. Scores lie in `[0, 1]`, remain active
 
 ### 2. Calibrate on normal development videos
 
-Generate a development score stream covering the **296 normal calibration videos**, then select the threshold under the development alarm budget:
+Generate a development score stream covering the **296 normal calibration videos**, then select the threshold under the development alarm budget. For SCOPE, run the same preparation and extraction steps with `--view calibration_normal` and a separate local manifest. Run inference with `--manifest data/oeu/calibration_normal.jsonl --output outputs/development_scores.jsonl`.
 
 ```bash
 python tools/calibrate.py \
@@ -232,7 +233,7 @@ Thresholds are calibrated on development videos and applied unchanged to test. T
 
 ```text
 OEU-Bench/
-├── assets/                Project cover and paper illustrations
+├── assets/                Paper illustrations
 ├── configs/scope.json     SCOPE training configuration
 ├── scope/
 │   ├── model.py           Forecasting and state-conditioned comparison
@@ -241,6 +242,7 @@ OEU-Bench/
 │   ├── train.py           Joint training
 │   └── infer.py           Timestamped online score streams
 ├── tools/
+│   ├── build_metadata.py  Rebuild and verify the seven local views
 │   ├── prepare_data.py    Match source videos to benchmark identities
 │   ├── calibrate.py       Development alarm-budget calibration
 │   └── evaluate.py        Frame and event-response evaluation
@@ -279,6 +281,6 @@ Original code uses the [MIT license](LICENSE). Source media and source-derived a
 
 **Observe the state. Interpret the forecast. Evaluate the response.**
 
-[Benchmark](https://huggingface.co/datasets/xiuwk/OEU-Bench) · [SCOPE weights](https://huggingface.co/xiuwk/SCOPE) · [Report an issue](https://github.com/xiuwk0820/OEU-Bench/issues)
+[Benchmark](https://huggingface.co/datasets/xiuwk/OEU-Bench-v1) · [SCOPE weights](https://huggingface.co/xiuwk/SCOPE) · [Report an issue](https://github.com/xiuwk0820/OEU-Bench/issues)
 
 </div>
