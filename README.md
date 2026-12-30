@@ -1,26 +1,15 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
-  <img src="assets/banner-light.svg" width="100%" alt="OEU-Bench: from frame ranking to online event response. 9,723 videos across four sources, with 2,278 test videos and 3,050 annotated test events.">
-</picture>
-
 <div align="center">
 
+# OEU-Bench
 ### Understanding Online Video Anomaly Detection Through Event Response
 
-**A common causal interface for detectors, latent predictors, and video-language systems.**
-
-<a href="https://huggingface.co/datasets/xiuwk/OEU-Bench"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Benchmark-286391?style=for-the-badge" alt="Benchmark on Hugging Face"></a>
-<a href="https://huggingface.co/xiuwk/SCOPE"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-SCOPE%20Weights-AD4D34?style=for-the-badge" alt="SCOPE checkpoints on Hugging Face"></a>
+[**Benchmark**](https://huggingface.co/datasets/xiuwk/OEU-Bench) · [**SCOPE Weights**](https://huggingface.co/xiuwk/SCOPE) · [**Quick Start**](#quick-start) · [**Evaluation**](#evaluation) · [**Citation**](#citation)
 
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](#quick-start)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.1%2B-EE4C2C?logo=pytorch&logoColor=white)](#run-scope)
 [![Code license](https://img.shields.io/badge/Code-MIT-12786D)](LICENSE)
 
-[Overview](#overview) · [SCOPE](#scope) · [Benchmark](#benchmark) · [Quick start](#quick-start) · [Evaluation](#evaluation) · [Citation](#citation)
-
 </div>
-
----
 
 ## Overview
 
