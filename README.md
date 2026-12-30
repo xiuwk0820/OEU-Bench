@@ -34,7 +34,7 @@ Source data and annotations retain their respective attribution and usage terms.
 
 ## Quick start
 
-Requires Python 3.10 or later.
+Requires Python 3.10 or later. SCOPE feature extraction uses a Linux environment with Decord support.
 
 ```bash
 pip install -r requirements.txt
