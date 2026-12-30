@@ -11,6 +11,10 @@ The benchmark includes unified temporal records, fixed data splits, coverage mas
 Waikit Xiu — The University of Hong Kong  
 Qiang Lu — Sun Yat-sen University (corresponding author)
 
+## Resources
+
+[Dataset repository on Hugging Face](https://huggingface.co/datasets/xiuwk/OEU-Bench)
+
 ## Release preparation
 
 We are preparing the benchmark manifests, data preparation tools, evaluation interface, and SCOPE implementation for release.
