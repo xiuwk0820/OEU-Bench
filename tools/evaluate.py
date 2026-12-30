@@ -92,7 +92,7 @@ def evaluate(ground_truth,predictions,threshold,initial_score=0.0):
     for r in predictions:byid[r['video_id']].append(r)
     ids=[v['video_id'] for v in ground_truth]
     if not ids or len(ids)!=len(set(ids)) or set(ids)!=set(byid):raise ValueError('GT and predicted video IDs must match exactly, with unique GT IDs')
-    out=collections.defaultdict(lambda:{'y':[],'score':[],'frames':0,'known':0,'reported':0,'events':0,'recall':{1:0,3:0,5:0},'strict':{1:0,3:0,5:0},'matched_events':0,'warning':{1:0,3:0,5:0},'warning_eligible':{1:0,3:0,5:0},'delays':[],'normal_hours':0.,'false_alarms':0,'normal_alarm_seconds':0.,'videos':0})
+    out=collections.defaultdict(lambda:{'y':[],'score':[],'frames':0,'known':0,'reported':0,'events':0,'recall':{1:0,3:0,5:0},'strict':{1:0,3:0,5:0},'matched_events':0,'delays':[],'normal_hours':0.,'false_alarms':0,'normal_alarm_seconds':0.,'videos':0})
     for v in ground_truth:
         duration,fps,events,ranges=validate_gt(v);ts,scores=validate_predictions(byid[v['video_id']],duration)
         count=int(v.get('frame_count',math.ceil(duration*fps)))
@@ -106,10 +106,6 @@ def evaluate(ground_truth,predictions,threshold,initial_score=0.0):
         alarms=alarm_intervals(ts,scores,duration,threshold)
         for k in (1,3,5):
             windows=[(s,min(e,s+k+1e-9)) for s,e in events];b['recall'][k]+=len(match_windows(windows,alarms));b['strict'][k]+=len(match_start_windows(windows,alarms))
-            # Pre-onset warning must START in the warning window; ongoing prehistory alarms do not qualify.
-            eligible=[(s-k,s) for s,e in events if s>=k and not any(max(s-k,ps)<min(s,pe) for ps,pe in events if ps<s)]
-            starts=[(s,min(s+1e-9,duration)) for s,e in alarms]
-            b['warning_eligible'][k]+=len(eligible);b['warning'][k]+=len(match_windows(eligible,starts))
         matched=match_windows(events,alarms)
         b['matched_events']+=len(matched)
         new_starts=match_start_windows(events,alarms)
@@ -121,7 +117,7 @@ def evaluate(ground_truth,predictions,threshold,initial_score=0.0):
         if name=='pooled':continue
         for key in ('y','score','delays'):pooled[key].extend(b[key])
         for key in ('frames','known','reported','events','matched_events','normal_hours','false_alarms','normal_alarm_seconds','videos'):pooled[key]+=b[key]
-        for key in ('recall','strict','warning','warning_eligible'):
+        for key in ('recall','strict'):
             for k in (1,3,5):pooled[key][k]+=b[key][k]
     result={}
     for name,b in out.items():
@@ -131,8 +127,6 @@ def evaluate(ground_truth,predictions,threshold,initial_score=0.0):
             'frame_ap':float(average_precision_score(y,score)) if y.size and y.sum() else None,
             'frame_auc':float(roc_auc_score(y,score)) if y.size and len(np.unique(y))==2 else None,
             'event_count':n,'event_recall_seconds':{str(k):b['recall'][k]/n if n else None for k in (1,3,5)},
-            'pre_onset_warning_recall_seconds':{str(k):b['warning'][k]/b['warning_eligible'][k] if b['warning_eligible'][k] else None for k in (1,3,5)},
-            'pre_onset_warning_eligible_events':{str(k):b['warning_eligible'][k] for k in (1,3,5)},
             'strict_event_recall_seconds':{str(k):b['strict'][k]/n if n else None for k in (1,3,5)},
             'delay_matched_event_count':len(b['delays']),
             'event_miss_rate':1-b['matched_events']/n if n else None,'median_detection_delay_s':float(np.median(b['delays'])) if b['delays'] else None,
